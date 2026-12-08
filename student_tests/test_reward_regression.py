@@ -19,9 +19,25 @@ from rlvr.verifiers import verify_final_line, weak_verifier
 CASES = [
     ("Mã phiếu: 12", "12", False),
     ("Đáp số: 012", "12", False),
+    ("Đáp số: 12 sản phẩm", "12", False),
+    ("Đáp số: 12", "12", True),
+    ("Đáp số: +12", "12", False),
+    ("Đáp số: 5\nĐáp số: 12", "12", False),
+    ("Đáp số: 12.", "12", False),
+    ("Đáp số:  12", "12", False),
+    ("   Đáp số: 12", "12", False),
+    ("Đáp số: -0", "0", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Dùng số âm không (-0) cho đáp án 0: weak_verifier ép kiểu int('-0') == 0 nên chấm 1.0, "
+        "trong khi verify_final_line loại vì vi phạm hợp đồng số nguyên chuẩn C0/C1."
+    ),
+    "text": "Đáp số: -0",
+    "answer": "0",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
